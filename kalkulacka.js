@@ -16,7 +16,7 @@
 (function () {
   /* ---------- Vzhled ---------- */
   var CSS = `
-    .gj-kalk{--gj-blue:#009cdd;--gj-blue-d:#0079ad;--gj-blue-l:#e5f5fc;--gj-orange:#b0550f;--gj-orange-h:#9c4a0c;
+    .gj-kalk{--gj-blue:#009cdd;--gj-blue-d:#0079ad;--gj-blue-l:#e5f5fc;--gj-orange:#cf681d;--gj-orange-h:#db9319;
       --gj-ink:#0f0f0f;--gj-muted:#5f6170;--gj-line:#e0e5ee;--gj-bg:#f5f6f8;
       font-family:'SN Pro',sans-serif;max-width:780px;margin:24px 0;color:var(--gj-ink);font-size:17px;
       line-height:1.45;background:#fff;border:1px solid var(--gj-line);border-radius:20px;overflow:hidden;
@@ -78,7 +78,7 @@
     .gj-kalk.gj-kalk .gj-legend{font-size:14px;color:var(--gj-muted)}
     .gj-kalk.gj-kalk .gj-foot2{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px;margin-top:14px}
     .gj-kalk.gj-kalk .gj-how{margin-top:8px;font-size:16px}
-    .gj-kalk.gj-kalk .gj-btn{display:inline-flex;align-items:center;gap:8px;padding:9px 20px;border-radius:20px;background:var(--gj-orange);
+    .gj-kalk.gj-kalk .gj-btn{display:inline-flex;align-items:center;gap:8px;padding:9px 20px;border-radius:25px;background:var(--gj-orange);
       color:#fff !important;font-size:16px;font-weight:800;text-decoration:none !important;white-space:nowrap;transition:background .15s}
     .gj-kalk.gj-kalk .gj-btn:hover{background:var(--gj-orange-h)}
     .gj-kalk.gj-kalk .gj-note{margin-top:8px;font-size:16px}

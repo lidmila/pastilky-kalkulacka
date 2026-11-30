@@ -47,11 +47,9 @@ logiky v `kalkulacka.js`. `min` a `max` udávají počet pastilek na 10 kg na je
 
 ## Barvy
 
-- `#0079ad` až `#006a98`: hlavička kalkulačky
-- `#b0550f`: čísla kroků, štítek „× denně“, tlačítko na produkt
-
-Jsou to o odstín tmavší varianty barev e-shopu (`#009cdd`, `#cf681d`). Bílé písmo na nich má
-kontrast 4,8:1 a víc, na původních barvách by to bylo 3,1:1 a 3,7:1.
+- `#0079ad` až `#006a98`: hlavička kalkulačky (o odstín tmavší než `#009cdd` e-shopu, aby byl bílý text čitelný)
+- `#cf681d`, při najetí `#db9319`: čísla kroků, štítek „× denně“, tlačítko na produkt. Stejná oranžová
+  jako tlačítka `btn-secondary` na e-shopu (např. „Přidat hodnocení“).
 
 ## Otevřené otázky
 
