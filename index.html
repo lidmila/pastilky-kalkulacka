@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Kalkulačka PRO-VET pastilek | Granule Jehlička</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=SN+Pro:wght@400..900&display=swap">
+<style>
+:root{--ink:#0f0f0f;--muted:#5f6170;--line:#e0e5ee;--panel:#f5f6f8;--blue:#0079ad;--orange:#b0550f}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:#fff;color:var(--ink);font:16px/1.55 'SN Pro',system-ui,sans-serif;overflow-x:clip}
+.band{padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.top{background:var(--blue);color:#fff;padding-block:30px 26px}
+.top h1{margin:0;font-size:clamp(28px,4vw,40px);line-height:1.08;letter-spacing:-.02em;font-weight:850}
+.top p{margin:8px 0 0;font-size:17px;max-width:660px}
+.grid{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:clamp(20px,3vw,40px);padding-block:28px 48px;align-items:start}
+.preview .gj-kalk{margin:0;max-width:none}
+.side{position:sticky;top:16px;display:grid;gap:18px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:20px 22px}
+.card h2{margin:0 0 10px;font-size:20px;line-height:1.2}
+.copy{display:flex;align-items:center;justify-content:center;width:100%;min-height:52px;padding:12px 20px;border:0;border-radius:26px;background:var(--orange);color:#fff;font:800 18px 'SN Pro',system-ui,sans-serif;cursor:pointer}
+.copy:hover{background:#9c4a0c}
+.copy:focus-visible{outline:3px solid #09367e;outline-offset:3px}
+.copy.ok{background:#2a5c0a}
+.status{margin:10px 0 0;font-size:15px;color:var(--muted);min-height:1.4em}
+label.f{display:block;margin:16px 0 6px;font-weight:700;font-size:15px}
+select{width:100%;padding:10px 12px;font:16px 'SN Pro',system-ui,sans-serif;color:var(--ink);background:#fff;border:1px solid var(--line);border-radius:10px}
+pre{margin:12px 0 0;padding:12px;overflow-x:auto;font:13px/1.5 ui-monospace,Consolas,monospace;background:#fff;border:1px solid var(--line);border-radius:10px;white-space:pre-wrap;overflow-wrap:anywhere}
+ol{margin:0;padding-left:22px}
+ol li{margin:0 0 8px}
+kbd{font:700 14px 'SN Pro',system-ui,sans-serif;padding:1px 7px;border:1px solid var(--line);border-bottom-width:2px;border-radius:6px;background:#fff}
+.note{font-size:14px;color:var(--muted);margin:12px 0 0}
+@media(max-width:900px){.grid{grid-template-columns:minmax(0,1fr)}.side{position:static;order:-1}}
+</style>
+</head>
+<body>
+<header class="top band"><div class="wrap">
+  <h1>Kalkulačka dávkování PRO-VET</h1>
+  <p>Vyzkoušejte ji tady naživo. Kód zkopírujete jedním tlačítkem a vložíte na kteroukoli stránku v Shoptetu.</p>
+</div></header>
+
+<main class="band"><div class="wrap grid">
+  <section class="preview" aria-label="Náhled kalkulačky">
+    <div class="gj-kalk" id="demo"></div>
+  </section>
+
+  <aside class="side">
+    <div class="card">
+      <h2>Kód kalkulačky</h2>
+      <button class="copy" id="copy" type="button">Zkopírovat kód</button>
+      <p class="status" id="status" aria-live="polite"></p>
+      <label class="f" for="preset">Předvybraný přípravek</label>
+      <select id="preset">
+        <option value="">Žádný, zákazník vybírá podle potíží</option>
+        <option value="orthodent">PRO-VET Orthodent</option>
+        <option value="antiparasit">PRO-VET Anti-parasits</option>
+        <option value="detoxin">PRO-VET De-toxin</option>
+        <option value="mobility">PRO-VET Mobility</option>
+        <option value="nostress">PRO-VET NO-Stress</option>
+        <option value="probiotic">PRO-VET Probiotic</option>
+        <option value="hepatic">PRO-VET Hepatic</option>
+        <option value="epilepsy">PRO-VET Epilepsy</option>
+      </select>
+      <p class="note">Hodí se na stránku konkrétního produktu. Na blog nechte „Žádný“.</p>
+      <pre id="code"></pre>
+    </div>
+
+    <div class="card">
+      <h2>Jak ji vložit do Shoptetu</h2>
+      <ol>
+        <li>Klikněte na <b>Zkopírovat kód</b>.</li>
+        <li>V Shoptetu otevřete článek nebo stránku a v editoru přepněte na <b>Zdrojový kód</b>.</li>
+        <li>Klikněte tam, kde má kalkulačka být, vložte kód přes <kbd>Ctrl</kbd>+<kbd>V</kbd> a uložte.</li>
+      </ol>
+      <p class="note">Kalkulačka se načítá odsud, takže každá oprava se sama projeví na všech stránkách, kam je vložená.</p>
+    </div>
+  </aside>
+</div></main>
+
+<script src="kalkulacka.js"></script>
+<script>
+{
+  const URL_JS = "https://lidmila.github.io/pastilky-kalkulacka/kalkulacka.js";
+  const sel = document.getElementById("preset"), pre = document.getElementById("code");
+  const btn = document.getElementById("copy"), st = document.getElementById("status");
+  const code = () => '<div class="gj-kalk"' + (sel.value ? ' data-produkt="' + sel.value + '"' : '') + '></div>\n' +
+                     '<script src="' + URL_JS + '"><\/script>';
+  const show = () => { pre.textContent = code(); };
+  sel.addEventListener("change", () => { show(); btn.classList.remove("ok"); btn.textContent = "Zkopírovat kód"; st.textContent = ""; });
+  show();
+  btn.addEventListener("click", async () => {
+    let ok = false;
+    try { await navigator.clipboard.writeText(code()); ok = true; } catch (e) {}
+    if (ok) {
+      btn.classList.add("ok"); btn.textContent = "Zkopírováno ✓";
+      st.textContent = "Kód je ve schránce. Teď ho v Shoptetu vložte přes Ctrl+V.";
+    } else {
+      const r = document.createRange(); r.selectNodeContents(pre);
+      const s = getSelection(); s.removeAllRanges(); s.addRange(r);
+      st.textContent = "Kopírování se nepovedlo. Kód je označený, stiskněte Ctrl+C.";
+    }
+  });
+}
+</script>
+</body>
+</html>
