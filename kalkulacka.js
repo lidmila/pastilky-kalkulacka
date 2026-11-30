@@ -22,7 +22,7 @@
       line-height:1.45;background:#fff;border:1px solid var(--gj-line);border-radius:20px;overflow:hidden;
       box-shadow:0 8px 24px rgba(15,15,15,.06);text-align:left}
     .gj-kalk.gj-kalk *{box-sizing:border-box;font-family:inherit}
-    .gj-kalk.gj-kalk p{margin:0;padding:0;line-height:1.45}
+    .gj-kalk.gj-kalk p{margin:0;padding:0;line-height:1.45;color:inherit}
     .gj-kalk.gj-kalk .gj-head{position:relative;padding:18px 24px;color:#fff;background:linear-gradient(135deg,#0079ad 0%,#006a98 100%);overflow:hidden}
     .gj-kalk.gj-kalk .gj-head svg.gj-paws{position:absolute;right:-6px;top:-10px;width:120px;height:120px;opacity:.16}
     .gj-kalk.gj-kalk .gj-title{font-size:24px;line-height:1.2;font-weight:800;color:#fff}
