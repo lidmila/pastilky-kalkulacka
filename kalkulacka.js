@@ -14,6 +14,10 @@
  * https://www.granulejehlicka.cz/blog/psi-trable-vyreseny--8-prirodnich-doplnku--ktere-skutecne-funguji/
  */
 (function () {
+  /* Logo PRO-VET (bílé, průhledné pozadí) leží vedle skriptu na GitHub Pages */
+  var SRC = (document.currentScript && document.currentScript.src) || "https://lidmila.github.io/pastilky-kalkulacka/kalkulacka.js";
+  var LOGO = SRC.replace(/[^\/?#]*([?#].*)?$/, "") + "pro-vet-logo.png";
+
   /* ---------- Vzhled ---------- */
   var CSS = `
     /* Formát podle článků na granulejehlicka.cz: text 16px/1.8 #292929, odstavec 19px pod,
@@ -26,7 +30,7 @@
     .gj-kalk.gj-kalk *{box-sizing:border-box;font-family:inherit}
     .gj-kalk.gj-kalk p{margin:0;padding:0;line-height:1.8;color:inherit;font-size:16px}
     .gj-kalk.gj-kalk .gj-head{position:relative;padding:24px 30px;color:#fff;background:linear-gradient(135deg,#0079ad 0%,#006a98 100%);overflow:hidden}
-    .gj-kalk.gj-kalk .gj-head svg.gj-paws{position:absolute;right:-6px;top:-10px;width:120px;height:120px;opacity:.16}
+    .gj-kalk.gj-kalk .gj-head img.gj-logo{display:block;width:auto;height:22px;max-width:100%;margin:0 0 14px;padding:0;border:0;border-radius:0;box-shadow:none;background:none;opacity:.9}
     .gj-kalk.gj-kalk .gj-title{font-size:24px;line-height:1.1;font-weight:700;color:#fff}
     .gj-kalk.gj-kalk .gj-sub{margin-top:8px;max-width:560px}
     .gj-kalk.gj-kalk .gj-body{padding:24px 30px 30px}
@@ -91,6 +95,7 @@
     @media (max-width:640px){
       .gj-kalk.gj-kalk .gj-head,.gj-kalk.gj-kalk .gj-body{padding-left:18px;padding-right:18px}
       .gj-kalk.gj-kalk .gj-title{font-size:21px}
+      .gj-kalk.gj-kalk .gj-head img.gj-logo{height:18px;margin-bottom:10px}
       .gj-kalk.gj-kalk .gj-tiles{grid-template-columns:repeat(2,minmax(0,1fr))}
       .gj-kalk.gj-kalk .gj-big{font-size:30px}
       .gj-kalk.gj-kalk .gj-out{padding:16px 18px}
@@ -100,10 +105,7 @@
   /* ---------- Obsah kalkulačky ---------- */
   var HTML = `
   <div class="gj-head">
-    <svg class="gj-paws" viewBox="0 0 100 100" aria-hidden="true" fill="#fff">
-      <ellipse cx="50" cy="66" rx="20" ry="17"/><ellipse cx="27" cy="42" rx="8" ry="11"/>
-      <ellipse cx="42" cy="30" rx="8" ry="11"/><ellipse cx="58" cy="30" rx="8" ry="11"/><ellipse cx="73" cy="42" rx="8" ry="11"/>
-    </svg>
+    <img class="gj-logo" src="${LOGO}" alt="" aria-hidden="true">
     <p class="gj-title">Kolik pastilek dát vašemu pejskovi?</p>
     <p class="gj-sub">Prozraďte nám, co ho trápí a kolik váží. Dávku spočítáme za vás.</p>
   </div>
