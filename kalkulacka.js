@@ -20,31 +20,34 @@
 
   /* ---------- Vzhled ---------- */
   var CSS = `
-    /* Formát podle článků na granulejehlicka.cz: text 16px/1.8 #292929, odstavec 19px pod,
-       H2 24px/700, karta radius 20px + stín 0 3px 6px, padding 30px, tlačítka 14px radius 25px */
-    .gj-kalk{--gj-blue:#009cdd;--gj-blue-d:#0079ad;--gj-blue-l:#e5f5fc;--gj-orange:#cf681d;--gj-orange-h:#db9319;
-      --gj-ink:#0f0f0f;--gj-text:#292929;--gj-muted:#5f6170;--gj-line:#e0e5ee;--gj-bg:#f5f6f8;
-      display:block;width:100%;max-width:none;margin:19px 0;font-family:'SN Pro',sans-serif;font-size:16px;line-height:1.8;
+    /* Identita Granule Jehlička (identita_1b.pdf): barvy z loga 009cdd, cf681d, db9319, c9d1d7, a4abb0, 000;
+       text Open Sans Regular, nadpisy a zvýraznění Barlow Condensed Semibold.
+       Formát podle článků na webu: text 16px/1.8, karta radius 20px + stín, tlačítka radius 25px */
+    .gj-kalk{--gj-blue:#009cdd;--gj-blue-l:#e5f5fc;--gj-orange:#cf681d;--gj-orange-h:#db9319;
+      --gj-ink:#000;--gj-text:#1a1a1a;--gj-muted:#5c646a;--gj-line:#c9d1d7;--gj-grey:#a4abb0;--gj-bg:#f1f4f6;
+      --gj-head:'Barlow Condensed','Open Sans',sans-serif;
+      display:block;width:100%;max-width:none;margin:19px 0;font-family:'Open Sans',sans-serif;font-size:16px;line-height:1.8;
       color:var(--gj-text);background:#fff;border:0;border-radius:20px;overflow:hidden;
       box-shadow:0 3px 6px rgba(0,0,0,.16);text-align:left}
     .gj-kalk.gj-kalk *{box-sizing:border-box;font-family:inherit}
     .gj-kalk.gj-kalk p{margin:0;padding:0;line-height:1.8;color:inherit;font-size:16px}
-    .gj-kalk.gj-kalk .gj-head{position:relative;padding:24px 30px;color:#fff;background:linear-gradient(135deg,#0079ad 0%,#006a98 100%);overflow:hidden}
-    .gj-kalk.gj-kalk .gj-head img.gj-logo{display:block;width:auto;height:22px;max-width:100%;margin:0 0 14px;padding:0;border:0;border-radius:0;box-shadow:none;background:none;opacity:.9}
-    .gj-kalk.gj-kalk .gj-title{font-size:24px;line-height:1.1;font-weight:700;color:#fff}
-    .gj-kalk.gj-kalk .gj-sub{margin-top:8px;max-width:560px}
+    .gj-kalk.gj-kalk .gj-head{position:relative;padding:24px 30px;color:#fff;background:var(--gj-blue);overflow:hidden}
+    .gj-kalk.gj-kalk .gj-head img.gj-logo{display:block;width:auto;height:22px;max-width:100%;margin:0 0 14px;padding:0;border:0;border-radius:0;box-shadow:none;background:none}
+    .gj-kalk.gj-kalk .gj-sub{max-width:600px}
+    .gj-kalk.gj-kalk .gj-title{font-family:var(--gj-head);font-size:34px;line-height:1.05;font-weight:600;color:#fff}
+    .gj-kalk.gj-kalk p.gj-sub{margin-top:8px;font-size:19px;line-height:1.5;font-weight:600}
     .gj-kalk.gj-kalk .gj-body{padding:24px 30px 30px}
-    .gj-kalk.gj-kalk .gj-step{display:flex;align-items:center;gap:10px;margin:0 0 12px;font-size:18px;line-height:1.1;font-weight:700;color:var(--gj-ink)}
-    .gj-kalk.gj-kalk .gj-num{display:inline-flex;align-items:center;justify-content:center;width:28px;height:28px;flex:0 0 28px;
-      border-radius:50%;background:var(--gj-orange);color:#fff;font-size:14px;font-weight:700;line-height:1}
+    .gj-kalk.gj-kalk .gj-step{display:flex;align-items:center;gap:10px;margin:0 0 12px;font-family:var(--gj-head);font-size:24px;line-height:1.1;font-weight:600;color:var(--gj-ink)}
+    .gj-kalk.gj-kalk .gj-num{display:inline-flex;align-items:center;justify-content:center;width:30px;height:30px;flex:0 0 30px;
+      border-radius:50%;background:var(--gj-orange);color:#fff;font-size:19px;font-weight:600;line-height:1}
     .gj-kalk.gj-kalk .gj-chips{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 24px}
     .gj-kalk.gj-kalk .gj-chip{margin:0;padding:6px 16px;border:1px solid var(--gj-line);border-radius:25px;background:#fff;color:var(--gj-text);
       font-size:14px;font-weight:400;line-height:1.4;cursor:pointer;transition:border-color .15s,background .15s}
     .gj-kalk.gj-kalk .gj-chip:hover{border-color:var(--gj-blue)}
-    .gj-kalk.gj-kalk .gj-chip[aria-pressed="true"]{border-color:var(--gj-blue-d);background:var(--gj-blue-d);color:#fff}
+    .gj-kalk.gj-kalk .gj-chip[aria-pressed="true"]{border-color:var(--gj-blue);background:var(--gj-blue-l);color:var(--gj-ink);font-weight:600;box-shadow:inset 0 0 0 1px var(--gj-blue)}
     .gj-kalk.gj-kalk .gj-chip.gj-reset{border-style:dashed;color:var(--gj-muted)}
     .gj-kalk.gj-kalk .gj-chip[hidden]{display:none}
-    .gj-kalk.gj-kalk .gj-chip:focus-visible{outline:3px solid #09367e;outline-offset:2px}
+    .gj-kalk.gj-kalk .gj-chip:focus-visible{outline:3px solid var(--gj-ink);outline-offset:2px}
     .gj-kalk.gj-kalk .gj-tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:10px;margin:0 0 24px}
     .gj-kalk.gj-kalk .gj-tile{position:relative;display:flex;align-items:center;gap:10px;margin:0;padding:10px 12px;border:1px solid var(--gj-line);
       border-radius:14px;background:#fff;cursor:pointer;transition:border-color .15s,background .15s,box-shadow .15s}
@@ -52,29 +55,29 @@
     .gj-kalk.gj-kalk .gj-tile input{position:absolute;opacity:0;pointer-events:none}
     .gj-kalk.gj-kalk .gj-ico{font-size:24px;line-height:1;flex:0 0 auto}
     .gj-kalk.gj-kalk .gj-tt{display:flex;flex-direction:column;min-width:0}
-    .gj-kalk.gj-kalk .gj-tname{font-size:16px;font-weight:700;line-height:1.3;color:var(--gj-ink)}
+    .gj-kalk.gj-kalk .gj-tname{font-family:var(--gj-head);font-size:19px;font-weight:600;line-height:1.3;color:var(--gj-ink)}
     .gj-kalk.gj-kalk .gj-tdesc{font-size:14px;color:var(--gj-muted);line-height:1.3}
     .gj-kalk.gj-kalk .gj-tile.is-on{border-color:var(--gj-blue);background:var(--gj-blue-l);box-shadow:inset 0 0 0 1px var(--gj-blue)}
     .gj-kalk.gj-kalk .gj-tile.is-hide{display:none}
-    .gj-kalk.gj-kalk .gj-tile:focus-within{outline:3px solid #09367e;outline-offset:2px}
+    .gj-kalk.gj-kalk .gj-tile:focus-within{outline:3px solid var(--gj-ink);outline-offset:2px}
     .gj-kalk.gj-kalk .gj-weight{display:flex;align-items:center;gap:16px;padding:12px 16px;border-radius:14px;background:var(--gj-bg)}
     .gj-kalk.gj-kalk .gj-range{flex:1;min-width:0;height:8px;margin:0;-webkit-appearance:none;appearance:none;border-radius:8px;cursor:pointer;
-      background:linear-gradient(to right,var(--gj-blue) var(--gj-fill,0%),#d5dbe5 var(--gj-fill,0%))}
+      background:linear-gradient(to right,var(--gj-blue) var(--gj-fill,0%),var(--gj-line) var(--gj-fill,0%))}
     .gj-kalk.gj-kalk .gj-range::-webkit-slider-thumb{-webkit-appearance:none;width:24px;height:24px;border-radius:50%;background:#fff;
       border:4px solid var(--gj-blue);box-shadow:0 2px 6px rgba(0,0,0,.2)}
     .gj-kalk.gj-kalk .gj-range::-moz-range-thumb{width:16px;height:16px;border-radius:50%;background:#fff;border:4px solid var(--gj-blue)}
     .gj-kalk.gj-kalk .gj-kg{display:flex;align-items:center;gap:6px;flex:0 0 auto;margin:0}
-    .gj-kalk.gj-kalk .gj-kg input{width:80px;height:auto;margin:0;padding:6px 8px;font-size:20px;font-weight:700;line-height:1.2;text-align:center;
+    .gj-kalk.gj-kalk .gj-kg input{width:80px;height:auto;margin:0;padding:4px 8px;font-family:var(--gj-head);font-size:24px;font-weight:600;line-height:1.2;text-align:center;
       color:var(--gj-ink);border:1px solid var(--gj-line);border-radius:10px;background:#fff;-moz-appearance:textfield}
     .gj-kalk.gj-kalk .gj-kg input::-webkit-inner-spin-button,.gj-kalk.gj-kalk .gj-kg input::-webkit-outer-spin-button{-webkit-appearance:none;margin:0}
     .gj-kalk.gj-kalk .gj-kg input:focus{outline:none;border-color:var(--gj-blue)}
     .gj-kalk.gj-kalk .gj-kg span{font-size:16px;font-weight:700;color:var(--gj-muted)}
     .gj-kalk.gj-kalk .gj-out{margin-top:20px;padding:20px 24px;border-radius:20px;background:var(--gj-blue-l)}
     .gj-kalk.gj-kalk .gj-out[hidden],.gj-kalk.gj-kalk .gj-note[hidden],.gj-kalk.gj-kalk .gj-empty[hidden]{display:none}
-    .gj-kalk.gj-kalk .gj-olabel{font-weight:700;color:var(--gj-blue-d)}
+    .gj-kalk.gj-kalk .gj-olabel{font-weight:700;color:var(--gj-ink)}
     .gj-kalk.gj-kalk .gj-res{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;margin-top:4px}
-    .gj-kalk.gj-kalk .gj-big{font-size:36px;line-height:1.1;font-weight:700;color:var(--gj-ink)}
-    .gj-kalk.gj-kalk .gj-big small{font-size:20px;font-weight:700}
+    .gj-kalk.gj-kalk .gj-big{font-family:var(--gj-head);font-size:44px;line-height:1.05;font-weight:600;color:var(--gj-ink)}
+    .gj-kalk.gj-kalk .gj-big small{font-size:24px;font-weight:600}
     .gj-kalk.gj-kalk .gj-freq{display:inline-block;padding:4px 14px;border-radius:25px;background:var(--gj-orange);color:#fff;font-size:14px;font-weight:700;line-height:1.4}
     .gj-kalk.gj-kalk .gj-freq[hidden]{display:none}
     .gj-kalk.gj-kalk .gj-pills{display:flex;flex-wrap:wrap;gap:5px;margin:12px 0 2px}
@@ -91,13 +94,14 @@
     .gj-kalk.gj-kalk .gj-btn:hover{background:var(--gj-orange-h);border-color:var(--gj-orange-h)}
     .gj-kalk.gj-kalk .gj-empty{margin-top:20px;padding:14px;border:1px dashed var(--gj-line);border-radius:14px;text-align:center;color:var(--gj-muted)}
     .gj-kalk.gj-kalk p.gj-foot{margin-top:16px;font-size:14px;line-height:1.6;color:var(--gj-muted)}
-    .gj-kalk.gj-kalk .gj-foot a{color:var(--gj-blue);font-weight:700;text-decoration:underline}
+    .gj-kalk.gj-kalk .gj-foot a{color:var(--gj-ink);font-weight:700;text-decoration:underline}
     @media (max-width:640px){
       .gj-kalk.gj-kalk .gj-head,.gj-kalk.gj-kalk .gj-body{padding-left:18px;padding-right:18px}
-      .gj-kalk.gj-kalk .gj-title{font-size:21px}
+      .gj-kalk.gj-kalk .gj-title{font-size:28px}
+      .gj-kalk.gj-kalk p.gj-sub{font-size:18.7px}
       .gj-kalk.gj-kalk .gj-head img.gj-logo{height:18px;margin-bottom:10px}
       .gj-kalk.gj-kalk .gj-tiles{grid-template-columns:repeat(2,minmax(0,1fr))}
-      .gj-kalk.gj-kalk .gj-big{font-size:30px}
+      .gj-kalk.gj-kalk .gj-big{font-size:38px}
       .gj-kalk.gj-kalk .gj-out{padding:16px 18px}
     }
   `;
@@ -140,6 +144,14 @@
       rádi vám poradíme na <a href="tel:+420775013452" style="color:inherit;font-weight:700">775 013 452</a>.</p>
   </div>
   `;
+
+  /* Písma z manuálu identity: Open Sans (text), Barlow Condensed Semibold (nadpisy) */
+  if (!document.getElementById("gj-kalk-fonts")) {
+    var fl = document.createElement("link");
+    fl.id = "gj-kalk-fonts"; fl.rel = "stylesheet";
+    fl.href = "https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600&family=Open+Sans:wght@400;600;700&display=swap";
+    (document.head || document.documentElement).appendChild(fl);
+  }
 
   if (!document.getElementById("gj-kalk-css")) {
     var st = document.createElement("style");
